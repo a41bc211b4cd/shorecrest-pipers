@@ -10,6 +10,8 @@
 	TO EDIT AFTER LAUNCH:
 	- Update RAISED in the meter script at the bottom of this page in the scripts section (one number) and
 	  the thermometer fills itself.
+	- ALSO update the "NN% to our goal!" line inside the meter box (it is hardcoded text),
+	  or swap to the self-computing version described in the script comments.
 -->
 <html>
 	<head>
@@ -67,6 +69,11 @@
 								     The glass is one outline, so the tube and bulb join
 								     cleanly and the tartan never covers the edge. -->
 								<div class="meter">
+									<!-- Percent callout, top-right corner. Hardcoded: keep in
+									     sync with RAISED, or switch to the self-computing
+									     line shown in the script comments below. -->
+									<p style="position: absolute; right: 1em; top: 0.9em; color: #c9a227; font-size: 0.95em; margin: 0;">39% to our goal!</p>
+
 									<svg viewBox="0 0 300 400" role="img" aria-labelledby="meter-title meter-desc">
 										<title id="meter-title">Donation thermometer</title>
 										<desc id="meter-desc">A thermometer fills with the Gordon tartan as donations approach the $6,000 goal.</desc>
@@ -138,7 +145,7 @@
 											<text x="177" y="314">$0</text>
 										</g>
 									</svg>
-									<p class="meter-amount" id="meter-amount">Raised so far: $1,010 of $6,000</p>
+									<p class="meter-amount" id="meter-amount">Raised so far: $2,320 of $6,000</p>
 									<p class="meter-note">We update the tartan as donations come in. Watch it climb.</p>
 								</div>
 
@@ -188,8 +195,15 @@
 				//
 				// Geometry (SVG coordinates): the mercury column spans from
 				// the $0 mark (y=310) up to the $6,000 mark (y=60).
+				//
+				// The "NN% to our goal!" corner text is hardcoded HTML in the
+				// meter box. Keep it in sync, or make it self-computing by
+				// giving that <p> an id="meter-percent" and uncommenting:
+				//
+				// document.getElementById('meter-percent').textContent =
+				//     Math.round((RAISED / GOAL) * 100) + '% to our goal!';
 				var GOAL = 6000;
-				var RAISED = 1010;
+				var RAISED = 2320;
 
 				(function() {
 					var pct = Math.max(0, Math.min(RAISED / GOAL, 1));
