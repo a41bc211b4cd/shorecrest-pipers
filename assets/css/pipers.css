@@ -364,10 +364,6 @@
 		border-radius: 0.2em;
 		font-weight: 600;
 		padding: 0.25em 0.5em;
-	}
-
-	/* Pull the caption in slightly so the scrim clears the tile edge. */
-	#main .thumb > h2 {
 		left: 1.75em;
 	}
 
@@ -425,9 +421,11 @@
 
 	}
 
-/* Jump-menu anchors land under the fixed header; nudge them down.
-   Sized for phones (tallest header); desktop needs less but tolerates it. */
+/* Jump-menu anchors and the Back-to-top target land under the fixed
+   header; nudge them down. Sized for phones (tallest header); desktop
+   needs less but tolerates it. */
 
+	#history h1[id],
 	#history section[id],
 	#calendar section[id] {
 		scroll-margin-top: 7.5em;
@@ -440,9 +438,21 @@
 		background-image: linear-gradient(to top, rgba(16, 16, 16, 0.85) 30%, rgba(16, 16, 16, 0.35) 65%, rgba(16, 16, 16, 0) 100%);
 	}
 
+/* Back-to-top links (reading pages): small, quiet, right-aligned. */
+
+	#history .back-to-top,
+	#calendar .back-to-top {
+		font-size: 0.85em;
+		margin: 0.5em 0 0;
+		text-align: right;
+	}
+
 /* Subtle periodic twinkle on promo tiles. Runs every 10 s; the
    glow ramps up and back down in about a third of a second.
-   Apply class "twinkle" to any tile that should attract the eye. */
+   Apply class "twinkle" to any tile that should attract the eye.
+   The template's is-preload state suppresses all animations until
+   the entrance choreography finishes, so the first twinkle only
+   fires some seconds after load. */
 
 	@keyframes pipers-twinkle {
 		0%        { filter: brightness(1); }
@@ -473,7 +483,3 @@
 		}
 
 	}
-
-	/* Preload transition suppressed; don't let the twinkle
-	   fight the tile fade-in (template kills animations while
-	   preloading anyway, so this is belt and suspenders). */
